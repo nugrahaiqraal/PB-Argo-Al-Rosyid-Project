@@ -1,5 +1,5 @@
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
-import { LayoutDashboard, Sprout, FolderTree, Newspaper, LogOut, Leaf, ExternalLink } from 'lucide-react';
+import { LayoutDashboard, Sprout, FolderTree, Newspaper, LogOut, ExternalLink } from 'lucide-react';
 import useAuth from '../hooks/useAuth';
 
 const navItems = [
@@ -29,10 +29,13 @@ export default function AdminLayout() {
     <div className="min-h-screen flex bg-stone-100">
       {/* Sidebar */}
       <aside className="w-64 bg-stone-900 text-white flex flex-col fixed h-full">
-        <div className="p-5 border-b border-stone-700 flex items-center gap-2">
-          <div className="bg-green-700 p-2 rounded-lg">
-            <Leaf className="w-5 h-5 text-white" />
-          </div>
+        <div className="p-5 border-b border-stone-700 flex items-center gap-3">
+          {/* LOGO BARU DI SINI */}
+          <img 
+            src="/logo.png" 
+            alt="Logo PB Agro" 
+            className="w-9 h-9 object-contain bg-white rounded-lg p-1" 
+          />
           <div>
             <p className="font-bold text-green-400 leading-tight">PB Agro</p>
             <p className="text-[10px] text-stone-400">Admin Panel</p>
