@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { Menu, X, Leaf } from 'lucide-react';
+import { Menu, X } from 'lucide-react'; // 'Leaf' sudah dihapus karena pakai gambar kustom
 
 const links = [
   { to: '/', label: 'Beranda' },
@@ -21,11 +21,15 @@ export default function Navbar() {
     <nav className="bg-white shadow-sm sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16 items-center">
+          
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2">
-            <div className="bg-green-700 p-2 rounded-lg">
-              <Leaf className="w-5 h-5 text-white" />
-            </div>
+            {/* Gambar Logo Kustom */}
+            <img 
+              src="/logo.png" 
+              alt="Logo PB Agro" 
+              className="w-10 h-10 object-contain" 
+            />
             <div>
               <p className="font-bold text-green-700 leading-tight">PB Agro</p>
               <p className="text-[10px] text-stone-500 leading-tight">Al Rosyid</p>

@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useNavigate, useLocation, Navigate } from 'react-router-dom';
-import { Leaf, LogIn } from 'lucide-react';
+import { LogIn } from 'lucide-react'; // Hapus 'Leaf' karena tidak dipakai lagi
 import useAuth from '../../hooks/useAuth';
 
 export default function LoginPage() {
@@ -21,7 +21,6 @@ export default function LoginPage() {
     setError('');
     const result = await login(email, password);
     if (result.success) {
-      // Kembali ke halaman asal (jika ada) atau dashboard
       const from = location.state?.from?.pathname || '/admin';
       navigate(from, { replace: true });
     } else {
@@ -33,9 +32,13 @@ export default function LoginPage() {
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-green-50 to-emerald-100 px-4">
       <div className="bg-white rounded-2xl shadow-xl w-full max-w-md p-8">
         <div className="text-center mb-8">
-          <div className="bg-green-700 w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4">
-            <Leaf className="w-7 h-7 text-white" />
-          </div>
+          {/* GANTI IKON LEAFF DENGAN LOGO ANDA DI SINI */}
+          <img 
+            src="/logo.png" 
+            alt="Logo PB Agro" 
+            className="w-20 h-20 mx-auto mb-4 object-contain" 
+          />
+          
           <h1 className="text-2xl font-bold text-stone-800">Admin Panel</h1>
           <p className="text-stone-500 text-sm mt-1">PB Agro Al Rosyid</p>
         </div>
